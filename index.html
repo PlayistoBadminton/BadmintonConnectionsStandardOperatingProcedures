@@ -10,44 +10,30 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f4f8;min-height:100vh;padding:1.5rem 1rem}
 .container{max-width:480px;margin:0 auto}
 .card{background:#fff;border-radius:16px;padding:1.5rem;border:0.5px solid #dde3ea}
-
-/* Header */
 .app-header{text-align:center;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:0.5px solid #eee}
 .app-logo{width:52px;height:52px;border-radius:14px;background:#1565C0;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:26px;color:#fff}
 .app-title{font-size:18px;font-weight:500;color:#1a1a1a;margin-bottom:2px}
 .app-sub{font-size:13px;color:#888}
-
-/* Home screen */
 .home{display:block}
 .home-label{font-size:11px;font-weight:600;color:#1053A0;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px}
 .menu-btn{width:100%;padding:14px 16px;font-size:15px;font-weight:500;text-align:left;cursor:pointer;border-radius:12px;border:0.5px solid #d0d8e4;background:#fff;color:#1a1a1a;display:flex;align-items:center;gap:12px;margin-bottom:10px;transition:background 0.15s}
 .menu-btn:hover{background:#EEF3FA}
 .menu-btn i{font-size:20px;color:#1565C0;flex-shrink:0}
 .menu-btn .arr{margin-left:auto;font-size:16px;color:#bbb}
-
-/* SOP screens */
 .sop-screen{display:none}
 .sop-screen.active{display:block}
 .sop-header{font-size:13px;font-weight:500;color:#888;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;padding-bottom:1rem;border-bottom:0.5px solid #f0f0f0}
 .sop-header i{font-size:16px}
-
-/* Breadcrumb trail */
 .trail{font-size:12px;color:#aaa;margin-bottom:1rem;min-height:18px;line-height:1.4}
 .trail span{color:#1565C0;font-weight:500}
-
-/* Step nodes */
 .step-node{display:none}
 .step-node.active{display:block}
 .step-q{font-size:16px;font-weight:600;color:#1a1a1a;margin-bottom:1.25rem;line-height:1.4}
 .step-note{font-size:12px;color:#888;margin-bottom:1rem;margin-top:-0.75rem;line-height:1.4}
-
-/* Bar buttons (single-select) */
 .bar-btn{width:100%;padding:13px 16px;font-size:14px;font-weight:500;text-align:left;cursor:pointer;border-radius:10px;border:0.5px solid #d0d8e4;background:#fff;color:#1a1a1a;display:flex;align-items:center;gap:10px;margin-bottom:9px;transition:all 0.15s}
 .bar-btn:hover{background:#EEF3FA;border-color:#1565C0}
 .bar-btn.selected{background:#EEF3FA;border-color:#1565C0;color:#1053A0}
 .bar-btn i{font-size:18px;color:#1565C0;flex-shrink:0}
-
-/* Checkbox item buttons */
 .item-btn{width:100%;padding:12px 14px;font-size:14px;font-weight:500;text-align:left;cursor:pointer;border-radius:10px;border:0.5px solid #d0d8e4;background:#fff;color:#1a1a1a;display:flex;align-items:center;gap:10px;margin-bottom:9px;transition:all 0.15s;position:relative}
 .item-btn:hover{background:#EEF3FA}
 .item-btn.checked{background:#EEF3FA;border-color:#1565C0}
@@ -56,23 +42,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .item-btn .check-icon i{font-size:14px}
 .item-label{flex:1}
 .item-note{font-size:13px;color:#c0392b;margin-top:2px;font-weight:500}
-
-/* Selection count */
 .sel-count{font-size:12px;color:#aaa;margin-bottom:1rem;min-height:16px}
 .sel-count.ok{color:#1565C0;font-weight:500}
 .sel-count.warn{color:#e65100;font-weight:500}
-
-/* Go button */
 .go-btn{width:100%;padding:14px;font-size:15px;font-weight:600;border:none;border-radius:12px;background:#1565C0;color:#fff;cursor:pointer;margin-top:4px;transition:background 0.15s;display:flex;align-items:center;justify-content:center;gap:8px}
 .go-btn:hover{background:#0D47A1}
 .go-btn:disabled{background:#c5cdd6;cursor:not-allowed}
-
-/* Back button */
 .back-wrap{display:flex;margin-top:1rem}
 .back-btn{padding:10px 16px;font-size:13px;font-weight:500;border:0.5px solid #d0d8e4;border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;color:#555;transition:background 0.15s}
 .back-btn:hover{background:#f5f5f5}
-
-/* Result: Discount */
 .discount-box{display:none;text-align:center;padding:1.5rem 1rem}
 .discount-box.active{display:block}
 .discount-box .big{font-size:52px;color:#1565C0;display:block;margin-bottom:0.5rem}
@@ -80,18 +58,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .discount-label{font-size:14px;color:#777;margin:6px 0 12px}
 .discount-items{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:1.25rem}
 .discount-tag{background:#EEF3FA;border:0.5px solid #1565C0;color:#1053A0;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600}
-
-/* Result: No discount */
 .nodiscount-box{display:none;text-align:center;padding:1.5rem 1rem}
 .nodiscount-box.active{display:block}
 .nodiscount-box .big{font-size:52px;color:#e53935;display:block;margin-bottom:0.5rem}
 .nodiscount-title{font-size:20px;font-weight:700;color:#e53935;margin-bottom:0.5rem}
 .nodiscount-sub{font-size:13px;color:#888;line-height:1.5;margin-bottom:1.25rem}
-
-/* Restart button */
 .restart-btn{padding:12px 24px;font-size:14px;font-weight:600;border:none;border-radius:12px;background:#1565C0;color:#fff;cursor:pointer;transition:background 0.15s;display:inline-flex;align-items:center;gap:8px}
 .restart-btn:hover{background:#0D47A1}
-
 .clear-btn{padding:10px 16px;font-size:13px;font-weight:500;border:0.5px solid #f5c0b0;border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;color:#c0392b;transition:background 0.15s}
 .clear-btn:hover:not(:disabled){background:#fdf0ee}
 .clear-btn:disabled{color:#ccc;border-color:#e0e0e0;cursor:not-allowed}
@@ -105,10 +78,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .cnt-btn:disabled{color:#ccc;cursor:not-allowed}
 .cnt-val{font-size:17px;font-weight:700;color:#1a1a1a;min-width:22px;text-align:center}
 .counter-row.active .cnt-val{color:#1053A0}
-
-/* Price note */
 .price-note{background:#FFF8E1;border:0.5px solid #FFD54F;border-radius:10px;padding:10px 14px;font-size:12px;color:#5D4037;margin-bottom:1rem;display:flex;align-items:flex-start;gap:8px}
 .price-note i{font-size:15px;color:#F57F17;flex-shrink:0;margin-top:1px}
+
+/* Stringing SOP styles */
+.checklist-step{display:none}
+.checklist-step.active{display:block}
+.checklist-title{font-size:16px;font-weight:600;color:#1a1a1a;margin-bottom:4px;line-height:1.4}
+.checklist-sub{font-size:12px;color:#888;margin-bottom:1.1rem}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;border:0.5px solid #d0d8e4;background:#fff;margin-bottom:9px;cursor:pointer;transition:all 0.15s;-webkit-tap-highlight-color:transparent}
+.check-item:hover{background:#EEF3FA}
+.check-item.done{background:#EEF3FA;border-color:#1565C0}
+.check-box{width:22px;height:22px;min-width:22px;border-radius:6px;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;transition:all 0.15s;margin-top:1px}
+.check-item.done .check-box{background:#1565C0;border-color:#1565C0;color:#fff}
+.check-text{flex:1}
+.check-label{font-size:14px;font-weight:500;color:#1a1a1a;line-height:1.3}
+.check-hint{font-size:12px;color:#999;margin-top:2px}
+.step-progress{display:flex;gap:4px;margin-bottom:1.2rem}
+.step-dot{height:4px;border-radius:2px;flex:1;background:#e8ecf0;transition:background 0.3s}
+.step-dot.filled{background:#1565C0}
+.warn-note{background:#FFF3E0;border:0.5px solid #FFB74D;border-radius:10px;padding:10px 14px;font-size:12px;color:#7B4F00;margin-bottom:1rem;display:flex;align-items:flex-start;gap:8px}
+.warn-note i{font-size:15px;color:#F57F17;flex-shrink:0;margin-top:1px}
+.done-box{text-align:center;padding:1.5rem 1rem}
+.done-icon{font-size:52px;color:#2E7D32;display:block;margin-bottom:0.5rem}
+.done-title{font-size:20px;font-weight:700;color:#2E7D32;margin-bottom:0.5rem}
+.done-sub{font-size:13px;color:#888;line-height:1.5;margin-bottom:1.25rem}
+.success-btn{padding:12px 24px;font-size:14px;font-weight:600;border:none;border-radius:12px;background:#1565C0;color:#fff;cursor:pointer;transition:background 0.15s;display:inline-flex;align-items:center;gap:8px}
+.success-btn:hover{background:#0D47A1}
 </style>
 </head>
 <body>
@@ -130,60 +126,39 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         Discount
         <i class="ti ti-chevron-right arr"></i>
       </button>
+      <button class="menu-btn" onclick="openSOP('sop_stringing')">
+        <i class="ti ti-tool"></i>
+        Stringing Service
+        <i class="ti ti-chevron-right arr"></i>
+      </button>
     </div>
 
-    <!-- ── DISCOUNT SOP ────────────────────────────────────────── -->
+    <!-- ── DISCOUNT SOP ── -->
     <div class="sop-screen" id="sop_discount">
       <div class="sop-header">
         <i class="ti ti-home" style="cursor:pointer" onclick="goHome()"></i>
         <span style="color:#ccc">/</span>
         <span>Discount</span>
       </div>
-
       <div class="trail" id="discount_trail"></div>
-
-      <!-- Step 1: Combo or Coupon or Neither -->
       <div class="step-node active" id="d_s1">
         <div class="step-q">What type of discount is the customer asking for?</div>
-        <button class="bar-btn" onclick="goStep('d_s1','d_combo_gate','Combo offer')">
-          <i class="ti ti-stack-2"></i> Combo offer
-        </button>
-        <button class="bar-btn" onclick="goStep('d_s1','d_coupon_items','Coupon')">
-          <i class="ti ti-ticket"></i> Coupon
-        </button>
-        <button class="bar-btn" onclick="goStep('d_s1','d_nodiscount','Has No Coupon &amp; No Combo')">
-          <i class="ti ti-x"></i> Has No Coupon &amp; No Combo
-        </button>
+        <button class="bar-btn" onclick="goStep('d_s1','d_combo_gate','Combo offer')"><i class="ti ti-stack-2"></i> Combo offer</button>
+        <button class="bar-btn" onclick="goStep('d_s1','d_coupon_items','Coupon')"><i class="ti ti-ticket"></i> Coupon</button>
+        <button class="bar-btn" onclick="goStep('d_s1','d_nodiscount','Has No Coupon &amp; No Combo')"><i class="ti ti-x"></i> Has No Coupon &amp; No Combo</button>
       </div>
-
-      <!-- Combo: 2-item gate -->
       <div class="step-node" id="d_combo_gate">
         <div class="step-q">Does the customer have 2 or more items?</div>
-        <button class="bar-btn" onclick="goStep('d_combo_gate','d_combo_items','Yes')">
-          <i class="ti ti-circle-check"></i> Yes
-        </button>
-        <button class="bar-btn" onclick="goStep('d_combo_gate','d_nodiscount','No')">
-          <i class="ti ti-circle-x"></i> No
-        </button>
-        <div class="back-wrap">
-          <button class="back-btn" onclick="goBack('d_combo_gate','d_s1')"><i class="ti ti-arrow-left"></i> Back</button>
-        </div>
+        <button class="bar-btn" onclick="goStep('d_combo_gate','d_combo_items','Yes')"><i class="ti ti-circle-check"></i> Yes</button>
+        <button class="bar-btn" onclick="goStep('d_combo_gate','d_nodiscount','No')"><i class="ti ti-circle-x"></i> No</button>
+        <div class="back-wrap"><button class="back-btn" onclick="goBack('d_combo_gate','d_s1')"><i class="ti ti-arrow-left"></i> Back</button></div>
       </div>
-
-      <!-- Combo: Item selection -->
       <div class="step-node" id="d_combo_items">
         <div class="step-q">Select items in the purchase</div>
-        <div class="price-note">
-          <i class="ti ti-info-circle"></i>
-          Racket, Kitbag, Shoes eligible only if price is below ₹4,001. Apparels always eligible.
-        </div>
+        <div class="price-note"><i class="ti ti-info-circle"></i>Racket, Kitbag, Shoes eligible only if price is below ₹4,001. Apparels always eligible.</div>
         <div class="sel-count" id="combo_sel_count">0 items · add items below</div>
-
         <div class="counter-row" id="cr_c_racket">
-          <div class="counter-label">
-            <div>Racket</div>
-            <div class="item-note">Eligible if price &lt; ₹4,001</div>
-          </div>
+          <div class="counter-label"><div>Racket</div><div class="item-note">Eligible if price &lt; ₹4,001</div></div>
           <div class="counter-ctrl">
             <button class="cnt-btn minus" onclick="changeQty('combo','racket',-1)" disabled>−</button>
             <span class="cnt-val" id="cv_c_racket">0</span>
@@ -191,10 +166,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
           </div>
         </div>
         <div class="counter-row" id="cr_c_kitbag">
-          <div class="counter-label">
-            <div>Kitbag</div>
-            <div class="item-note">Eligible if price &lt; ₹4,001</div>
-          </div>
+          <div class="counter-label"><div>Kitbag</div><div class="item-note">Eligible if price &lt; ₹4,001</div></div>
           <div class="counter-ctrl">
             <button class="cnt-btn minus" onclick="changeQty('combo','kitbag',-1)" disabled>−</button>
             <span class="cnt-val" id="cv_c_kitbag">0</span>
@@ -202,10 +174,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
           </div>
         </div>
         <div class="counter-row" id="cr_c_shoes">
-          <div class="counter-label">
-            <div>Shoes</div>
-            <div class="item-note">Eligible if price &lt; ₹4,001</div>
-          </div>
+          <div class="counter-label"><div>Shoes</div><div class="item-note">Eligible if price &lt; ₹4,001</div></div>
           <div class="counter-ctrl">
             <button class="cnt-btn minus" onclick="changeQty('combo','shoes',-1)" disabled>−</button>
             <span class="cnt-val" id="cv_c_shoes">0</span>
@@ -213,40 +182,25 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
           </div>
         </div>
         <div class="counter-row" id="cr_c_apparels">
-          <div class="counter-label">
-            <div>Apparels</div>
-            <div class="item-note">Always eligible</div>
-          </div>
+          <div class="counter-label"><div>Apparels</div><div class="item-note">Always eligible</div></div>
           <div class="counter-ctrl">
             <button class="cnt-btn minus" onclick="changeQty('combo','apparels',-1)" disabled>−</button>
             <span class="cnt-val" id="cv_c_apparels">0</span>
             <button class="cnt-btn plus" onclick="changeQty('combo','apparels',1)">+</button>
           </div>
         </div>
-
-        <button class="go-btn" id="combo_go_btn" disabled onclick="checkDiscount('combo')">
-          <i class="ti ti-discount-check"></i> Check discount
-        </button>
+        <button class="go-btn" id="combo_go_btn" disabled onclick="checkDiscount('combo')"><i class="ti ti-discount-check"></i> Check discount</button>
         <div class="back-wrap" style="justify-content:space-between">
           <button class="back-btn" onclick="goBack('d_combo_items','d_combo_gate')"><i class="ti ti-arrow-left"></i> Back</button>
           <button class="clear-btn" id="combo_clear_btn" onclick="clearCounters('combo')" disabled><i class="ti ti-eraser"></i> Clear</button>
         </div>
       </div>
-
-      <!-- Coupon: Item selection -->
       <div class="step-node" id="d_coupon_items">
         <div class="step-q">Select items in the purchase</div>
-        <div class="price-note">
-          <i class="ti ti-info-circle"></i>
-          Racket, Kitbag, Shoes eligible only if price is below ₹4,001. Apparels always eligible.
-        </div>
+        <div class="price-note"><i class="ti ti-info-circle"></i>Racket, Kitbag, Shoes eligible only if price is below ₹4,001. Apparels always eligible.</div>
         <div class="sel-count" id="coupon_sel_count">0 items · add items below</div>
-
         <div class="counter-row" id="cr_p_racket">
-          <div class="counter-label">
-            <div>Racket</div>
-            <div class="item-note">Eligible if price &lt; ₹4,001</div>
-          </div>
+          <div class="counter-label"><div>Racket</div><div class="item-note">Eligible if price &lt; ₹4,001</div></div>
           <div class="counter-ctrl">
             <button class="cnt-btn minus" onclick="changeQty('coupon','racket',-1)" disabled>−</button>
             <span class="cnt-val" id="cv_p_racket">0</span>
@@ -254,10 +208,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
           </div>
         </div>
         <div class="counter-row" id="cr_p_kitbag">
-          <div class="counter-label">
-            <div>Kitbag</div>
-            <div class="item-note">Eligible if price &lt; ₹4,001</div>
-          </div>
+          <div class="counter-label"><div>Kitbag</div><div class="item-note">Eligible if price &lt; ₹4,001</div></div>
           <div class="counter-ctrl">
             <button class="cnt-btn minus" onclick="changeQty('coupon','kitbag',-1)" disabled>−</button>
             <span class="cnt-val" id="cv_p_kitbag">0</span>
@@ -265,10 +216,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
           </div>
         </div>
         <div class="counter-row" id="cr_p_shoes">
-          <div class="counter-label">
-            <div>Shoes</div>
-            <div class="item-note">Eligible if price &lt; ₹4,001</div>
-          </div>
+          <div class="counter-label"><div>Shoes</div><div class="item-note">Eligible if price &lt; ₹4,001</div></div>
           <div class="counter-ctrl">
             <button class="cnt-btn minus" onclick="changeQty('coupon','shoes',-1)" disabled>−</button>
             <span class="cnt-val" id="cv_p_shoes">0</span>
@@ -276,27 +224,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
           </div>
         </div>
         <div class="counter-row" id="cr_p_apparels">
-          <div class="counter-label">
-            <div>Apparels</div>
-            <div class="item-note">Always eligible</div>
-          </div>
+          <div class="counter-label"><div>Apparels</div><div class="item-note">Always eligible</div></div>
           <div class="counter-ctrl">
             <button class="cnt-btn minus" onclick="changeQty('coupon','apparels',-1)" disabled>−</button>
             <span class="cnt-val" id="cv_p_apparels">0</span>
             <button class="cnt-btn plus" onclick="changeQty('coupon','apparels',1)">+</button>
           </div>
         </div>
-
-        <button class="go-btn" id="coupon_go_btn" disabled onclick="checkDiscount('coupon')">
-          <i class="ti ti-discount-check"></i> Check discount
-        </button>
+        <button class="go-btn" id="coupon_go_btn" disabled onclick="checkDiscount('coupon')"><i class="ti ti-discount-check"></i> Check discount</button>
         <div class="back-wrap" style="justify-content:space-between">
           <button class="back-btn" onclick="goBack('d_coupon_items','d_s1')"><i class="ti ti-arrow-left"></i> Back</button>
           <button class="clear-btn" id="coupon_clear_btn" onclick="clearCounters('coupon')" disabled><i class="ti ti-eraser"></i> Clear</button>
         </div>
       </div>
-
-      <!-- RESULT: Discount -->
       <div class="discount-box" id="d_discount_result">
         <i class="ti ti-discount-check big"></i>
         <div class="discount-pct">5%</div>
@@ -307,8 +247,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
           <button class="back-btn" id="result_back_btn"><i class="ti ti-arrow-left"></i> Back</button>
         </div>
       </div>
-
-      <!-- RESULT: No discount -->
       <div class="nodiscount-box" id="d_nodiscount">
         <i class="ti ti-circle-x big"></i>
         <div class="nodiscount-title">No discount applicable</div>
@@ -318,13 +256,302 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
           <button class="back-btn" onclick="goBack('d_nodiscount','d_s1')"><i class="ti ti-arrow-left"></i> Back</button>
         </div>
       </div>
-
     </div><!-- /sop_discount -->
+
+    <!-- ── STRINGING SERVICE SOP ── -->
+    <div class="sop-screen" id="sop_stringing">
+      <div class="sop-header">
+        <i class="ti ti-home" style="cursor:pointer" onclick="goHomeFromStringing()"></i>
+        <span style="color:#ccc">/</span>
+        <span>Stringing Service</span>
+      </div>
+
+      <!-- S1: Inspection -->
+      <div class="checklist-step active" id="st_s1">
+        <div class="step-progress" id="st_progress_s1"></div>
+        <div class="checklist-title">Racket Inspection</div>
+        <div class="checklist-sub">Check the racket thoroughly before accepting for stringing</div>
+        <div class="check-item" id="st_s1_c1" onclick="toggleCheck('st_s1_c1'); toggleConditionQ()">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text">
+            <div class="check-label">Inspection done</div>
+            <div class="check-hint">Frame, grommets, handle — check all</div>
+          </div>
+        </div>
+        <div id="st_condition_q" style="display:none">
+          <div class="step-q" style="margin-top:1.1rem;margin-bottom:0.75rem;font-size:15px">Is the racket in good condition?</div>
+          <button class="bar-btn" onclick="stGoStep('st_s1','st_s2_good','Good condition')">
+            <i class="ti ti-circle-check"></i> Good condition — proceed
+          </button>
+          <button class="bar-btn" onclick="stGoStep('st_s1','st_s2_damaged','Racket is damaged')">
+            <i class="ti ti-alert-triangle" style="color:#e65100"></i> <span style="color:#e65100">Racket is damaged</span>
+          </button>
+        </div>
+        <div class="back-wrap">
+          <button class="back-btn" onclick="goHomeFromStringing()"><i class="ti ti-arrow-left"></i> Back to Home</button>
+        </div>
+      </div>
+
+      <!-- ── PATH A: GOOD (7 steps) ── -->
+      <!-- S2-Good: String & Tension -->
+      <div class="checklist-step" id="st_s2_good">
+        <div class="step-progress" id="st_progress_s2_good"></div>
+        <div class="checklist-title">String &amp; Tension</div>
+        <div class="checklist-sub">Confirm string and tension with the customer</div>
+        <div class="check-item" id="st_s2g_c1" onclick="toggleCheck('st_s2g_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">String finalized</div><div class="check-hint">String brand and model confirmed</div></div>
+        </div>
+        <div class="check-item" id="st_s2g_c2" onclick="toggleCheck('st_s2g_c2')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Tension finalized</div><div class="check-hint">Tension value confirmed with customer</div></div>
+        </div>
+        <div class="check-item" id="st_s2g_c3" onclick="toggleCheck('st_s2g_c3')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">If grommets need replacement — customer OK obtained</div><div class="check-hint">Skip if grommets are fine</div></div>
+        </div>
+        <button class="go-btn" id="st_s2g_btn" onclick="stGoStep('st_s2_good','st_s3_good','String &amp; tension confirmed')" style="margin-top:0.5rem" disabled><i class="ti ti-arrow-right"></i> Next</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s2_good','st_s1')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S3-Good: Form & Sign-off -->
+      <div class="checklist-step" id="st_s3_good">
+        <div class="step-progress" id="st_progress_s3_good"></div>
+        <div class="checklist-title">Form &amp; Customer Sign-off</div>
+        <div class="checklist-sub">Update the stringing form and get customer signature</div>
+        <div class="check-item" id="st_s3g_c1" onclick="toggleCheck('st_s3g_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Form updated with string &amp; tension details</div></div>
+        </div>
+        <div class="check-item" id="st_s3g_c2" onclick="toggleCheck('st_s3g_c2')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Form signed by customer</div></div>
+        </div>
+        <div class="check-item" id="st_s3g_c3" onclick="toggleCheck('st_s3g_c3')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Photo of form sent to customer</div><div class="check-hint">WhatsApp or preferred channel</div></div>
+        </div>
+        <button class="go-btn" id="st_s3g_btn" onclick="stGoStep('st_s3_good','st_s4_good','Form done &amp; photo sent')" style="margin-top:0.5rem" disabled><i class="ti ti-arrow-right"></i> Next</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s3_good','st_s2_good')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S4-Good: Payment & Invoice -->
+      <div class="checklist-step" id="st_s4_good">
+        <div class="step-progress" id="st_progress_s4_good"></div>
+        <div class="checklist-title">Payment &amp; Invoice</div>
+        <div class="checklist-sub">Collect payment and create invoice before stringing</div>
+        <div class="check-item" id="st_s4g_c1" onclick="toggleCheck('st_s4g_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Payment collected</div><div class="check-hint">Cash / UPI / card as applicable</div></div>
+        </div>
+        <div class="check-item" id="st_s4g_c2" onclick="toggleCheck('st_s4g_c2')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Invoice created</div><div class="check-hint">Create in Vyapar and share with customer</div></div>
+        </div>
+        <button class="go-btn" id="st_s4g_btn" onclick="stGoStep('st_s4_good','st_s5_good','Payment &amp; invoice done')" style="margin-top:0.5rem" disabled><i class="ti ti-arrow-right"></i> Next</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s4_good','st_s3_good')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S5-Good: Update Notion -->
+      <div class="checklist-step" id="st_s5_good">
+        <div class="step-progress" id="st_progress_s5_good"></div>
+        <div class="checklist-title">Update Notion</div>
+        <div class="checklist-sub">Log the stringing job in Notion before starting</div>
+        <div class="check-item" id="st_s5g_c1" onclick="toggleCheck('st_s5g_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Notion entry updated</div><div class="check-hint">Customer name, racket, string, tension, date</div></div>
+        </div>
+        <button class="go-btn" id="st_s5g_btn" onclick="stGoStep('st_s5_good','st_s6_good','Notion updated')" style="margin-top:0.5rem" disabled><i class="ti ti-arrow-right"></i> Next — String the racket</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s5_good','st_s4_good')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S6-Good: Stringing & QC -->
+      <div class="checklist-step" id="st_s6_good">
+        <div class="step-progress" id="st_progress_s6_good"></div>
+        <div class="checklist-title">Stringing &amp; Quality Check</div>
+        <div class="checklist-sub">String the racket, then complete quality check</div>
+        <div class="check-item" id="st_s6g_c1" onclick="toggleCheck('st_s6g_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Racket strung</div></div>
+        </div>
+        <div class="check-item" id="st_s6g_c2" onclick="toggleCheck('st_s6g_c2')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Quality check done</div><div class="check-hint">Tension, weave, grommet damage — all verified</div></div>
+        </div>
+        <div class="check-item" id="st_s6g_c3" onclick="toggleCheck('st_s6g_c3')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Quality check form signed</div></div>
+        </div>
+        <button class="go-btn" id="st_s6g_btn" onclick="stGoStep('st_s6_good','st_s7_good','QC complete')" style="margin-top:0.5rem" disabled><i class="ti ti-arrow-right"></i> Next</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s6_good','st_s5_good')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S7-Good: Customer Pickup -->
+      <div class="checklist-step" id="st_s7_good">
+        <div class="step-progress" id="st_progress_s7_good"></div>
+        <div class="checklist-title">Customer Pickup</div>
+        <div class="checklist-sub">Notify the customer that the racket is ready</div>
+        <div class="check-item" id="st_s7g_c1" onclick="toggleCheck('st_s7g_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Ask customer to pickup racket</div><div class="check-hint">Call or message the customer</div></div>
+        </div>
+        <button class="go-btn" id="st_s7g_btn" onclick="stShowDone('good')" style="margin-top:0.5rem" disabled><i class="ti ti-circle-check"></i> Complete</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s7_good','st_s6_good')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- ── PATH B: DAMAGED (8 steps) ── -->
+      <!-- S2-Damaged: Inform Customer -->
+      <div class="checklist-step" id="st_s2_damaged">
+        <div class="step-progress" id="st_progress_s2_damaged"></div>
+        <div class="warn-note"><i class="ti ti-alert-triangle"></i> Racket has damage. Inform the customer before proceeding.</div>
+        <div class="checklist-title">Inform Customer of Damage</div>
+        <div class="checklist-sub">Customer must be made aware of the condition</div>
+        <div class="check-item" id="st_s2d_c1" onclick="toggleCheck('st_s2d_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Customer informed about damage</div><div class="check-hint">Describe the issue clearly — frame crack, broken grommet, etc.</div></div>
+        </div>
+        <div class="step-q" style="margin-top:1.1rem;margin-bottom:0.75rem;font-size:15px">Does the customer still want to get it strung?</div>
+        <button class="bar-btn" onclick="stGoStep('st_s2_damaged','st_s3_damaged','Customer wants to proceed')"><i class="ti ti-circle-check"></i> Yes — customer wants to proceed</button>
+        <button class="bar-btn" onclick="stGoStep('st_s2_damaged','st_done_declined','Customer declined')"><i class="ti ti-circle-x"></i> No — customer declined</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s2_damaged','st_s1')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S3-Damaged: String & Tension -->
+      <div class="checklist-step" id="st_s3_damaged">
+        <div class="step-progress" id="st_progress_s3_damaged"></div>
+        <div class="warn-note"><i class="ti ti-alert-triangle"></i> Proceeding with damaged racket. Ensure customer has acknowledged risk.</div>
+        <div class="checklist-title">String &amp; Tension</div>
+        <div class="checklist-sub">Confirm string and tension with the customer</div>
+        <div class="check-item" id="st_s3d_c1" onclick="toggleCheck('st_s3d_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">String finalized</div></div>
+        </div>
+        <div class="check-item" id="st_s3d_c2" onclick="toggleCheck('st_s3d_c2')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Tension finalized</div></div>
+        </div>
+        <div class="check-item" id="st_s3d_c3" onclick="toggleCheck('st_s3d_c3')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">If grommets need replacement — customer OK obtained</div><div class="check-hint">Skip if grommets are fine</div></div>
+        </div>
+        <button class="go-btn" id="st_s3d_btn" onclick="stGoStep('st_s3_damaged','st_s4_damaged','String &amp; tension confirmed')" style="margin-top:0.5rem" disabled><i class="ti ti-arrow-right"></i> Next</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s3_damaged','st_s2_damaged')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S4-Damaged: Form & Sign-off -->
+      <div class="checklist-step" id="st_s4_damaged">
+        <div class="step-progress" id="st_progress_s4_damaged"></div>
+        <div class="warn-note"><i class="ti ti-alert-triangle"></i> Proceeding with damaged racket. Ensure customer has acknowledged risk.</div>
+        <div class="checklist-title">Form &amp; Customer Sign-off</div>
+        <div class="checklist-sub">Update form and get customer signature acknowledging damage</div>
+        <div class="check-item" id="st_s4d_c1" onclick="toggleCheck('st_s4d_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Form updated (incl. damage noted)</div></div>
+        </div>
+        <div class="check-item" id="st_s4d_c2" onclick="toggleCheck('st_s4d_c2')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Form signed by customer</div><div class="check-hint">Signature acknowledges pre-existing damage</div></div>
+        </div>
+        <div class="check-item" id="st_s4d_c3" onclick="toggleCheck('st_s4d_c3')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Photo of form sent to customer</div></div>
+        </div>
+        <button class="go-btn" id="st_s4d_btn" onclick="stGoStep('st_s4_damaged','st_s5_damaged','Form done &amp; photo sent')" style="margin-top:0.5rem" disabled><i class="ti ti-arrow-right"></i> Next</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s4_damaged','st_s3_damaged')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S5-Damaged: Payment & Invoice -->
+      <div class="checklist-step" id="st_s5_damaged">
+        <div class="step-progress" id="st_progress_s5_damaged"></div>
+        <div class="warn-note"><i class="ti ti-alert-triangle"></i> Proceeding with damaged racket. Ensure customer has acknowledged risk.</div>
+        <div class="checklist-title">Payment &amp; Invoice</div>
+        <div class="checklist-sub">Collect payment and create invoice before stringing</div>
+        <div class="check-item" id="st_s5d_c1" onclick="toggleCheck('st_s5d_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Payment collected</div><div class="check-hint">Cash / UPI / card as applicable</div></div>
+        </div>
+        <div class="check-item" id="st_s5d_c2" onclick="toggleCheck('st_s5d_c2')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Invoice created</div><div class="check-hint">Create in Vyapar and share with customer</div></div>
+        </div>
+        <button class="go-btn" id="st_s5d_btn" onclick="stGoStep('st_s5_damaged','st_s6_damaged','Payment &amp; invoice done')" style="margin-top:0.5rem" disabled><i class="ti ti-arrow-right"></i> Next</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s5_damaged','st_s4_damaged')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S6-Damaged: Update Notion -->
+      <div class="checklist-step" id="st_s6_damaged">
+        <div class="step-progress" id="st_progress_s6_damaged"></div>
+        <div class="checklist-title">Update Notion</div>
+        <div class="checklist-sub">Log the stringing job — include damage notes</div>
+        <div class="check-item" id="st_s6d_c1" onclick="toggleCheck('st_s6d_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Notion entry updated (with damage noted)</div></div>
+        </div>
+        <button class="go-btn" id="st_s6d_btn" onclick="stGoStep('st_s6_damaged','st_s7_damaged','Notion updated')" style="margin-top:0.5rem" disabled><i class="ti ti-arrow-right"></i> Next — String the racket</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s6_damaged','st_s5_damaged')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S7-Damaged: Stringing & QC -->
+      <div class="checklist-step" id="st_s7_damaged">
+        <div class="step-progress" id="st_progress_s7_damaged"></div>
+        <div class="checklist-title">Stringing &amp; Quality Check</div>
+        <div class="checklist-sub">String the racket, then complete quality check</div>
+        <div class="check-item" id="st_s7d_c1" onclick="toggleCheck('st_s7d_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Racket strung</div></div>
+        </div>
+        <div class="check-item" id="st_s7d_c2" onclick="toggleCheck('st_s7d_c2')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Quality check done</div></div>
+        </div>
+        <div class="check-item" id="st_s7d_c3" onclick="toggleCheck('st_s7d_c3')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Quality check form signed</div></div>
+        </div>
+        <button class="go-btn" id="st_s7d_btn" onclick="stGoStep('st_s7_damaged','st_s8_damaged','QC complete')" style="margin-top:0.5rem" disabled><i class="ti ti-arrow-right"></i> Next</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s7_damaged','st_s6_damaged')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- S8-Damaged: Customer Pickup -->
+      <div class="checklist-step" id="st_s8_damaged">
+        <div class="step-progress" id="st_progress_s8_damaged"></div>
+        <div class="checklist-title">Customer Pickup</div>
+        <div class="checklist-sub">Notify the customer that the racket is ready</div>
+        <div class="check-item" id="st_s8d_c1" onclick="toggleCheck('st_s8d_c1')">
+          <div class="check-box"><i class="ti ti-check" style="font-size:13px"></i></div>
+          <div class="check-text"><div class="check-label">Ask customer to pickup racket</div><div class="check-hint">Call or message the customer</div></div>
+        </div>
+        <button class="go-btn" id="st_s8d_btn" onclick="stShowDone('damaged')" style="margin-top:0.5rem" disabled><i class="ti ti-circle-check"></i> Complete</button>
+        <div class="back-wrap"><button class="back-btn" onclick="stGoBack('st_s8_damaged','st_s7_damaged')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+
+      <!-- Done: Declined -->
+      <div class="checklist-step" id="st_done_declined">
+        <div class="done-box">
+          <i class="ti ti-circle-x done-icon" style="color:#e53935"></i>
+          <div class="done-title" style="color:#e53935">Job Declined</div>
+          <div class="done-sub">Customer did not wish to proceed. Return racket and close the job.</div>
+          <button class="success-btn" style="background:#e53935" onclick="restartStringing()"><i class="ti ti-refresh"></i> Start again</button>
+        </div>
+      </div>
+
+      <!-- Done: Completed -->
+      <div class="checklist-step" id="st_done_complete">
+        <div class="done-box">
+          <i class="ti ti-circle-check done-icon"></i>
+          <div class="done-title">Job Complete</div>
+          <div class="done-sub" id="st_done_sub">Racket strung and quality checked. Ready for customer collection.</div>
+          <button class="success-btn" onclick="restartStringing()"><i class="ti ti-refresh"></i> New job</button>
+        </div>
+      </div>
+
+    </div><!-- /sop_stringing -->
 
   </div>
 </div>
 
 <script>
+/* ── DISCOUNT SOP ── */
 const LABELS = { racket:'Racket', kitbag:'Kitbag', shoes:'Shoes', apparels:'Apparels' };
 const state = { combo:{racket:0,kitbag:0,shoes:0,apparels:0}, coupon:{racket:0,kitbag:0,shoes:0,apparels:0} };
 const navHistory = [];
@@ -335,6 +562,7 @@ const PREFIX = { combo:'c', coupon:'p' };
 function openSOP(sopId) {
   document.getElementById('home').style.display = 'none';
   document.getElementById(sopId).classList.add('active');
+  if (sopId === 'sop_stringing') stShowStep('st_s1');
 }
 
 function goHome() {
@@ -354,9 +582,7 @@ function updateTrail() {
   const trail = document.getElementById('discount_trail');
   if (!navHistory.length) { trail.innerHTML = ''; return; }
   trail.innerHTML = navHistory.map((h,i) =>
-    i < navHistory.length-1
-      ? '<span>' + h.label + '</span> → '
-      : '<b>' + h.label + '</b>'
+    i < navHistory.length-1 ? '<span>' + h.label + '</span> → ' : '<b>' + h.label + '</b>'
   ).join('');
 }
 
@@ -393,38 +619,19 @@ function clearCounters(type) {
 
 function changeQty(type, item, delta) {
   const p = PREFIX[type];
-  const current = state[type][item];
-  const next = Math.max(0, current + delta);
+  const next = Math.max(0, state[type][item] + delta);
   state[type][item] = next;
-
-  // Update display
   document.getElementById('cv_' + p + '_' + item).textContent = next;
-
-  // Row highlight
   const row = document.getElementById('cr_' + p + '_' + item);
   if (next > 0) row.classList.add('active'); else row.classList.remove('active');
-
-  // Minus button state
   row.querySelector('.cnt-btn.minus').disabled = (next === 0);
-
-  // Total count
   const total = Object.values(state[type]).reduce((a,b) => a+b, 0);
-  const typesUsed = ITEMS.filter(i => state[type][i] > 0);
   const countEl = document.getElementById(type + '_sel_count');
-  const goBtn = document.getElementById(type + '_go_btn');
   const min = MIN[type];
-
-  if (total === 0) {
-    countEl.textContent = '0 items · add items below';
-    countEl.className = 'sel-count';
-  } else if (total < min) {
-    countEl.textContent = total + ' item' + (total>1?'s':'') + ' · need at least ' + min;
-    countEl.className = 'sel-count warn';
-  } else {
-    countEl.textContent = total + ' item' + (total>1?'s':'') + ' selected';
-    countEl.className = 'sel-count ok';
-  }
-  goBtn.disabled = total < min;
+  if (total === 0) { countEl.textContent = '0 items · add items below'; countEl.className = 'sel-count'; }
+  else if (total < min) { countEl.textContent = total + ' item' + (total>1?'s':'') + ' · need at least ' + min; countEl.className = 'sel-count warn'; }
+  else { countEl.textContent = total + ' item' + (total>1?'s':'') + ' selected'; countEl.className = 'sel-count ok'; }
+  document.getElementById(type + '_go_btn').disabled = total < min;
   document.getElementById(type + '_clear_btn').disabled = total === 0;
 }
 
@@ -432,26 +639,12 @@ function checkDiscount(type) {
   const p = PREFIX[type];
   const selected = ITEMS.filter(item => state[type][item] > 0);
   if (!selected.length) return;
-
-  // Build tags: "Racket ×2", "Kitbag ×1" etc.
-  const tags = selected.map(item => {
-    const qty = state[type][item];
-    return LABELS[item] + (qty > 1 ? ' ×' + qty : '');
-  });
-
+  const tags = selected.map(item => LABELS[item] + (state[type][item] > 1 ? ' ×' + state[type][item] : ''));
   const backId = type === 'combo' ? 'd_combo_items' : 'd_coupon_items';
   navHistory.push({ label: tags.join(', '), back: backId });
   updateTrail();
-
-  document.getElementById('discount_items_list').innerHTML =
-    tags.map(t => '<span class="discount-tag">' + t + '</span>').join('');
-
-  document.getElementById('result_back_btn').onclick = function() {
-    navHistory.pop();
-    updateTrail();
-    show(backId);
-  };
-
+  document.getElementById('discount_items_list').innerHTML = tags.map(t => '<span class="discount-tag">' + t + '</span>').join('');
+  document.getElementById('result_back_btn').onclick = function() { navHistory.pop(); updateTrail(); show(backId); };
   setTimeout(() => show('d_discount_result'), 200);
 }
 
@@ -464,21 +657,115 @@ function restartSOP() {
       const valEl = document.getElementById('cv_' + p + '_' + item);
       if (valEl) valEl.textContent = '0';
       const row = document.getElementById('cr_' + p + '_' + item);
-      if (row) {
-        row.classList.remove('active');
-        row.querySelector('.cnt-btn.minus').disabled = true;
-      }
+      if (row) { row.classList.remove('active'); row.querySelector('.cnt-btn.minus').disabled = true; }
     });
     const c = document.getElementById(type + '_sel_count');
     if (c) { c.textContent = '0 items · add items below'; c.className = 'sel-count'; }
-    const b = document.getElementById(type + '_go_btn');
-    if (b) b.disabled = true;
-    const cl = document.getElementById(type + '_clear_btn');
-    if (cl) cl.disabled = true;
+    const b = document.getElementById(type + '_go_btn'); if (b) b.disabled = true;
+    const cl = document.getElementById(type + '_clear_btn'); if (cl) cl.disabled = true;
   });
   updateTrail();
   document.querySelectorAll('.bar-btn').forEach(b => b.classList.remove('selected'));
   show('d_s1');
+}
+
+/* ── STRINGING SOP ── */
+const ST_STEPS = {
+  st_s1:         { checks: ['st_s1_c1'], btn: null },
+  // Good path
+  st_s2_good:    { checks: ['st_s2g_c1','st_s2g_c2','st_s2g_c3'], btn: 'st_s2g_btn' },
+  st_s3_good:    { checks: ['st_s3g_c1','st_s3g_c2','st_s3g_c3'], btn: 'st_s3g_btn' },
+  st_s4_good:    { checks: ['st_s4g_c1','st_s4g_c2'], btn: 'st_s4g_btn' },
+  st_s5_good:    { checks: ['st_s5g_c1'], btn: 'st_s5g_btn' },
+  st_s6_good:    { checks: ['st_s6g_c1','st_s6g_c2','st_s6g_c3'], btn: 'st_s6g_btn' },
+  st_s7_good:    { checks: ['st_s7g_c1'], btn: 'st_s7g_btn' },
+  // Damaged path
+  st_s2_damaged: { checks: ['st_s2d_c1'], btn: null },
+  st_s3_damaged: { checks: ['st_s3d_c1','st_s3d_c2','st_s3d_c3'], btn: 'st_s3d_btn' },
+  st_s4_damaged: { checks: ['st_s4d_c1','st_s4d_c2','st_s4d_c3'], btn: 'st_s4d_btn' },
+  st_s5_damaged: { checks: ['st_s5d_c1','st_s5d_c2'], btn: 'st_s5d_btn' },
+  st_s6_damaged: { checks: ['st_s6d_c1'], btn: 'st_s6d_btn' },
+  st_s7_damaged: { checks: ['st_s7d_c1','st_s7d_c2','st_s7d_c3'], btn: 'st_s7d_btn' },
+  st_s8_damaged: { checks: ['st_s8d_c1'], btn: 'st_s8d_btn' },
+};
+
+// [total dots, filled at this step]
+const ST_PROGRESS = {
+  st_s1:         [1, 1],
+  st_s2_good:    [7,2], st_s3_good:[7,3], st_s4_good:[7,4], st_s5_good:[7,5], st_s6_good:[7,6], st_s7_good:[7,7],
+  st_s2_damaged: [8,2], st_s3_damaged:[8,3], st_s4_damaged:[8,4], st_s5_damaged:[8,5], st_s6_damaged:[8,6], st_s7_damaged:[8,7], st_s8_damaged:[8,8],
+};
+
+function renderProgress(stepId) {
+  const prog = ST_PROGRESS[stepId];
+  const elId = 'st_progress_' + stepId.replace('st_','');
+  const el = document.getElementById(elId);
+  if (!el || !prog) return;
+  const [total, filled] = prog;
+  el.innerHTML = Array.from({length:total}, (_,i) =>
+    '<div class="step-dot' + (i < filled ? ' filled' : '') + '"></div>'
+  ).join('');
+}
+
+function toggleCheck(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('done');
+  const step = el.closest('.checklist-step');
+  if (!step) return;
+  const cfg = ST_STEPS[step.id];
+  if (!cfg || !cfg.btn) return;
+  const allDone = cfg.checks.every(c => document.getElementById(c).classList.contains('done'));
+  document.getElementById(cfg.btn).disabled = !allDone;
+}
+
+function toggleConditionQ() {
+  const checked = document.getElementById('st_s1_c1').classList.contains('done');
+  document.getElementById('st_condition_q').style.display = checked ? 'block' : 'none';
+}
+
+const stNavHistory = [];
+
+function stShowStep(id) {
+  document.querySelectorAll('#sop_stringing .checklist-step').forEach(el => {
+    el.classList.remove('active');
+    el.style.display = 'none';
+  });
+  const el = document.getElementById(id);
+  if (el) { el.style.display = 'block'; el.classList.add('active'); renderProgress(id); }
+}
+
+function stGoStep(fromId, toId, label) {
+  stNavHistory.push({ fromId, toId, label });
+  stShowStep(toId);
+}
+
+function stGoBack(fromId, toId) {
+  stNavHistory.pop();
+  stShowStep(toId);
+}
+
+function stShowDone(path) {
+  const sub = path === 'damaged'
+    ? 'Racket strung (with pre-existing damage noted). Quality checked and ready for customer collection.'
+    : 'Racket strung and quality checked. Ready for customer collection.';
+  document.getElementById('st_done_sub').textContent = sub;
+  stShowStep('st_done_complete');
+}
+
+function goHomeFromStringing() {
+  restartStringing();
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('sop_stringing').classList.remove('active');
+}
+
+function restartStringing() {
+  stNavHistory.length = 0;
+  document.querySelectorAll('#sop_stringing .check-item').forEach(el => el.classList.remove('done'));
+  Object.values(ST_STEPS).forEach(cfg => {
+    if (cfg.btn) { const btn = document.getElementById(cfg.btn); if (btn) btn.disabled = true; }
+  });
+  document.getElementById('st_condition_q').style.display = 'none';
+  stShowStep('st_s1');
 }
 
 // Init
