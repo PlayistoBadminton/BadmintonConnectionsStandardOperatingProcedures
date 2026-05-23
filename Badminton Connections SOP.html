@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badminton Connections SOP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f4f8;min-height:100vh;padding:1.5rem 1rem}
+.container{max-width:480px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:1.5rem;border:0.5px solid #dde3ea}
+
+/* Header */
+.app-header{text-align:center;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:0.5px solid #eee}
+.app-logo{width:52px;height:52px;border-radius:14px;background:#1565C0;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:26px;color:#fff}
+.app-title{font-size:18px;font-weight:500;color:#1a1a1a;margin-bottom:2px}
+.app-sub{font-size:13px;color:#888}
+
+/* Home screen */
+.home{display:block}
+.home-label{font-size:11px;font-weight:600;color:#1053A0;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px}
+.menu-btn{width:100%;padding:14px 16px;font-size:15px;font-weight:500;text-align:left;cursor:pointer;border-radius:12px;border:0.5px solid #d0d8e4;background:#fff;color:#1a1a1a;display:flex;align-items:center;gap:12px;margin-bottom:10px;transition:background 0.15s}
+.menu-btn:hover{background:#EEF3FA}
+.menu-btn i{font-size:20px;color:#1565C0;flex-shrink:0}
+.menu-btn .arr{margin-left:auto;font-size:16px;color:#bbb}
+
+/* SOP screens */
+.sop-screen{display:none}
+.sop-screen.active{display:block}
+.sop-header{font-size:13px;font-weight:500;color:#888;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;padding-bottom:1rem;border-bottom:0.5px solid #f0f0f0}
+.sop-header i{font-size:16px}
+
+/* Breadcrumb trail */
+.trail{font-size:12px;color:#aaa;margin-bottom:1rem;min-height:18px;line-height:1.4}
+.trail span{color:#1565C0;font-weight:500}
+
+/* Step nodes */
+.step-node{display:none}
+.step-node.active{display:block}
+.step-q{font-size:16px;font-weight:600;color:#1a1a1a;margin-bottom:1.25rem;line-height:1.4}
+.step-note{font-size:12px;color:#888;margin-bottom:1rem;margin-top:-0.75rem;line-height:1.4}
+
+/* Bar buttons (single-select) */
+.bar-btn{width:100%;padding:13px 16px;font-size:14px;font-weight:500;text-align:left;cursor:pointer;border-radius:10px;border:0.5px solid #d0d8e4;background:#fff;color:#1a1a1a;display:flex;align-items:center;gap:10px;margin-bottom:9px;transition:all 0.15s}
+.bar-btn:hover{background:#EEF3FA;border-color:#1565C0}
+.bar-btn.selected{background:#EEF3FA;border-color:#1565C0;color:#1053A0}
+.bar-btn i{font-size:18px;color:#1565C0;flex-shrink:0}
+
+/* Checkbox item buttons */
+.item-btn{width:100%;padding:12px 14px;font-size:14px;font-weight:500;text-align:left;cursor:pointer;border-radius:10px;border:0.5px solid #d0d8e4;background:#fff;color:#1a1a1a;display:flex;align-items:center;gap:10px;margin-bottom:9px;transition:all 0.15s;position:relative}
+.item-btn:hover{background:#EEF3FA}
+.item-btn.checked{background:#EEF3FA;border-color:#1565C0}
+.item-btn .check-icon{width:22px;height:22px;border-radius:6px;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s}
+.item-btn.checked .check-icon{background:#1565C0;border-color:#1565C0;color:#fff}
+.item-btn .check-icon i{font-size:14px}
+.item-label{flex:1}
+.item-note{font-size:13px;color:#c0392b;margin-top:2px;font-weight:500}
+
+/* Selection count */
+.sel-count{font-size:12px;color:#aaa;margin-bottom:1rem;min-height:16px}
+.sel-count.ok{color:#1565C0;font-weight:500}
+.sel-count.warn{color:#e65100;font-weight:500}
+
+/* Go button */
+.go-btn{width:100%;padding:14px;font-size:15px;font-weight:600;border:none;border-radius:12px;background:#1565C0;color:#fff;cursor:pointer;margin-top:4px;transition:background 0.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.go-btn:hover{background:#0D47A1}
+.go-btn:disabled{background:#c5cdd6;cursor:not-allowed}
+
+/* Back button */
+.back-wrap{display:flex;margin-top:1rem}
+.back-btn{padding:10px 16px;font-size:13px;font-weight:500;border:0.5px solid #d0d8e4;border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;color:#555;transition:background 0.15s}
+.back-btn:hover{background:#f5f5f5}
+
+/* Result: Discount */
+.discount-box{display:none;text-align:center;padding:1.5rem 1rem}
+.discount-box.active{display:block}
+.discount-box .big{font-size:52px;color:#1565C0;display:block;margin-bottom:0.5rem}
+.discount-pct{font-size:48px;font-weight:700;color:#1565C0;line-height:1}
+.discount-label{font-size:14px;color:#777;margin:6px 0 12px}
+.discount-items{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:1.25rem}
+.discount-tag{background:#EEF3FA;border:0.5px solid #1565C0;color:#1053A0;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600}
+
+/* Result: No discount */
+.nodiscount-box{display:none;text-align:center;padding:1.5rem 1rem}
+.nodiscount-box.active{display:block}
+.nodiscount-box .big{font-size:52px;color:#e53935;display:block;margin-bottom:0.5rem}
+.nodiscount-title{font-size:20px;font-weight:700;color:#e53935;margin-bottom:0.5rem}
+.nodiscount-sub{font-size:13px;color:#888;line-height:1.5;margin-bottom:1.25rem}
+
+/* Restart button */
+.restart-btn{padding:12px 24px;font-size:14px;font-weight:600;border:none;border-radius:12px;background:#1565C0;color:#fff;cursor:pointer;transition:background 0.15s;display:inline-flex;align-items:center;gap:8px}
+.restart-btn:hover{background:#0D47A1}
+
+.clear-btn{padding:10px 16px;font-size:13px;font-weight:500;border:0.5px solid #f5c0b0;border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;color:#c0392b;transition:background 0.15s}
+.clear-btn:hover:not(:disabled){background:#fdf0ee}
+.clear-btn:disabled{color:#ccc;border-color:#e0e0e0;cursor:not-allowed}
+.counter-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;border:0.5px solid #d0d8e4;background:#fff;margin-bottom:9px;transition:border-color 0.15s}
+.counter-row.active{border-color:#1565C0;background:#EEF3FA}
+.counter-label{flex:1}
+.counter-label div:first-child{font-size:14px;font-weight:500;color:#1a1a1a}
+.counter-ctrl{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.cnt-btn{width:32px;height:32px;border-radius:8px;border:0.5px solid #d0d8e4;background:#fff;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#1565C0;transition:all 0.15s;line-height:1}
+.cnt-btn:hover:not(:disabled){background:#EEF3FA;border-color:#1565C0}
+.cnt-btn:disabled{color:#ccc;cursor:not-allowed}
+.cnt-val{font-size:17px;font-weight:700;color:#1a1a1a;min-width:22px;text-align:center}
+.counter-row.active .cnt-val{color:#1053A0}
+
+/* Price note */
+.price-note{background:#FFF8E1;border:0.5px solid #FFD54F;border-radius:10px;padding:10px 14px;font-size:12px;color:#5D4037;margin-bottom:1rem;display:flex;align-items:flex-start;gap:8px}
+.price-note i{font-size:15px;color:#F57F17;flex-shrink:0;margin-top:1px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+
+    <!-- App Header -->
+    <div class="app-header">
+      <div class="app-logo"><i class="ti ti-building-store"></i></div>
+      <div class="app-title">Badminton Connections</div>
+      <div class="app-sub">Staff SOP Guide</div>
+    </div>
+
+    <!-- Home -->
+    <div id="home" class="home">
+      <div class="home-label">Select a workflow</div>
+      <button class="menu-btn" onclick="openSOP('sop_discount')">
+        <i class="ti ti-discount-2"></i>
+        Discount
+        <i class="ti ti-chevron-right arr"></i>
+      </button>
+    </div>
+
+    <!-- ── DISCOUNT SOP ────────────────────────────────────────── -->
+    <div class="sop-screen" id="sop_discount">
+      <div class="sop-header">
+        <i class="ti ti-home" style="cursor:pointer" onclick="goHome()"></i>
+        <span style="color:#ccc">/</span>
+        <span>Discount</span>
+      </div>
+
+      <div class="trail" id="discount_trail"></div>
+
+      <!-- Step 1: Combo or Coupon or Neither -->
+      <div class="step-node active" id="d_s1">
+        <div class="step-q">What type of discount is the customer asking for?</div>
+        <button class="bar-btn" onclick="goStep('d_s1','d_combo_gate','Combo offer')">
+          <i class="ti ti-stack-2"></i> Combo offer
+        </button>
+        <button class="bar-btn" onclick="goStep('d_s1','d_coupon_items','Coupon')">
+          <i class="ti ti-ticket"></i> Coupon
+        </button>
+        <button class="bar-btn" onclick="goStep('d_s1','d_nodiscount','Has No Coupon &amp; No Combo')">
+          <i class="ti ti-x"></i> Has No Coupon &amp; No Combo
+        </button>
+      </div>
+
+      <!-- Combo: 2-item gate -->
+      <div class="step-node" id="d_combo_gate">
+        <div class="step-q">Does the customer have 2 or more items?</div>
+        <button class="bar-btn" onclick="goStep('d_combo_gate','d_combo_items','Yes')">
+          <i class="ti ti-circle-check"></i> Yes
+        </button>
+        <button class="bar-btn" onclick="goStep('d_combo_gate','d_nodiscount','No')">
+          <i class="ti ti-circle-x"></i> No
+        </button>
+        <div class="back-wrap">
+          <button class="back-btn" onclick="goBack('d_combo_gate','d_s1')"><i class="ti ti-arrow-left"></i> Back</button>
+        </div>
+      </div>
+
+      <!-- Combo: Item selection -->
+      <div class="step-node" id="d_combo_items">
+        <div class="step-q">Select items in the purchase</div>
+        <div class="price-note">
+          <i class="ti ti-info-circle"></i>
+          Racket, Kitbag, Shoes eligible only if price is below ₹4,001. Apparels always eligible.
+        </div>
+        <div class="sel-count" id="combo_sel_count">0 items · add items below</div>
+
+        <div class="counter-row" id="cr_c_racket">
+          <div class="counter-label">
+            <div>Racket</div>
+            <div class="item-note">Eligible if price &lt; ₹4,001</div>
+          </div>
+          <div class="counter-ctrl">
+            <button class="cnt-btn minus" onclick="changeQty('combo','racket',-1)" disabled>−</button>
+            <span class="cnt-val" id="cv_c_racket">0</span>
+            <button class="cnt-btn plus" onclick="changeQty('combo','racket',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row" id="cr_c_kitbag">
+          <div class="counter-label">
+            <div>Kitbag</div>
+            <div class="item-note">Eligible if price &lt; ₹4,001</div>
+          </div>
+          <div class="counter-ctrl">
+            <button class="cnt-btn minus" onclick="changeQty('combo','kitbag',-1)" disabled>−</button>
+            <span class="cnt-val" id="cv_c_kitbag">0</span>
+            <button class="cnt-btn plus" onclick="changeQty('combo','kitbag',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row" id="cr_c_shoes">
+          <div class="counter-label">
+            <div>Shoes</div>
+            <div class="item-note">Eligible if price &lt; ₹4,001</div>
+          </div>
+          <div class="counter-ctrl">
+            <button class="cnt-btn minus" onclick="changeQty('combo','shoes',-1)" disabled>−</button>
+            <span class="cnt-val" id="cv_c_shoes">0</span>
+            <button class="cnt-btn plus" onclick="changeQty('combo','shoes',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row" id="cr_c_apparels">
+          <div class="counter-label">
+            <div>Apparels</div>
+            <div class="item-note">Always eligible</div>
+          </div>
+          <div class="counter-ctrl">
+            <button class="cnt-btn minus" onclick="changeQty('combo','apparels',-1)" disabled>−</button>
+            <span class="cnt-val" id="cv_c_apparels">0</span>
+            <button class="cnt-btn plus" onclick="changeQty('combo','apparels',1)">+</button>
+          </div>
+        </div>
+
+        <button class="go-btn" id="combo_go_btn" disabled onclick="checkDiscount('combo')">
+          <i class="ti ti-discount-check"></i> Check discount
+        </button>
+        <div class="back-wrap" style="justify-content:space-between">
+          <button class="back-btn" onclick="goBack('d_combo_items','d_combo_gate')"><i class="ti ti-arrow-left"></i> Back</button>
+          <button class="clear-btn" id="combo_clear_btn" onclick="clearCounters('combo')" disabled><i class="ti ti-eraser"></i> Clear</button>
+        </div>
+      </div>
+
+      <!-- Coupon: Item selection -->
+      <div class="step-node" id="d_coupon_items">
+        <div class="step-q">Select items in the purchase</div>
+        <div class="price-note">
+          <i class="ti ti-info-circle"></i>
+          Racket, Kitbag, Shoes eligible only if price is below ₹4,001. Apparels always eligible.
+        </div>
+        <div class="sel-count" id="coupon_sel_count">0 items · add items below</div>
+
+        <div class="counter-row" id="cr_p_racket">
+          <div class="counter-label">
+            <div>Racket</div>
+            <div class="item-note">Eligible if price &lt; ₹4,001</div>
+          </div>
+          <div class="counter-ctrl">
+            <button class="cnt-btn minus" onclick="changeQty('coupon','racket',-1)" disabled>−</button>
+            <span class="cnt-val" id="cv_p_racket">0</span>
+            <button class="cnt-btn plus" onclick="changeQty('coupon','racket',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row" id="cr_p_kitbag">
+          <div class="counter-label">
+            <div>Kitbag</div>
+            <div class="item-note">Eligible if price &lt; ₹4,001</div>
+          </div>
+          <div class="counter-ctrl">
+            <button class="cnt-btn minus" onclick="changeQty('coupon','kitbag',-1)" disabled>−</button>
+            <span class="cnt-val" id="cv_p_kitbag">0</span>
+            <button class="cnt-btn plus" onclick="changeQty('coupon','kitbag',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row" id="cr_p_shoes">
+          <div class="counter-label">
+            <div>Shoes</div>
+            <div class="item-note">Eligible if price &lt; ₹4,001</div>
+          </div>
+          <div class="counter-ctrl">
+            <button class="cnt-btn minus" onclick="changeQty('coupon','shoes',-1)" disabled>−</button>
+            <span class="cnt-val" id="cv_p_shoes">0</span>
+            <button class="cnt-btn plus" onclick="changeQty('coupon','shoes',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row" id="cr_p_apparels">
+          <div class="counter-label">
+            <div>Apparels</div>
+            <div class="item-note">Always eligible</div>
+          </div>
+          <div class="counter-ctrl">
+            <button class="cnt-btn minus" onclick="changeQty('coupon','apparels',-1)" disabled>−</button>
+            <span class="cnt-val" id="cv_p_apparels">0</span>
+            <button class="cnt-btn plus" onclick="changeQty('coupon','apparels',1)">+</button>
+          </div>
+        </div>
+
+        <button class="go-btn" id="coupon_go_btn" disabled onclick="checkDiscount('coupon')">
+          <i class="ti ti-discount-check"></i> Check discount
+        </button>
+        <div class="back-wrap" style="justify-content:space-between">
+          <button class="back-btn" onclick="goBack('d_coupon_items','d_s1')"><i class="ti ti-arrow-left"></i> Back</button>
+          <button class="clear-btn" id="coupon_clear_btn" onclick="clearCounters('coupon')" disabled><i class="ti ti-eraser"></i> Clear</button>
+        </div>
+      </div>
+
+      <!-- RESULT: Discount -->
+      <div class="discount-box" id="d_discount_result">
+        <i class="ti ti-discount-check big"></i>
+        <div class="discount-pct">5%</div>
+        <div class="discount-label">discount applies on</div>
+        <div class="discount-items" id="discount_items_list"></div>
+        <button class="restart-btn" onclick="restartSOP()"><i class="ti ti-refresh"></i> Start again</button>
+        <div class="back-wrap" style="justify-content:center;margin-top:10px">
+          <button class="back-btn" id="result_back_btn"><i class="ti ti-arrow-left"></i> Back</button>
+        </div>
+      </div>
+
+      <!-- RESULT: No discount -->
+      <div class="nodiscount-box" id="d_nodiscount">
+        <i class="ti ti-circle-x big"></i>
+        <div class="nodiscount-title">No discount applicable</div>
+        <div class="nodiscount-sub">No combo or coupon discount applies for this transaction.</div>
+        <button class="restart-btn" onclick="restartSOP()"><i class="ti ti-refresh"></i> Start again</button>
+        <div class="back-wrap" style="justify-content:center;margin-top:10px">
+          <button class="back-btn" onclick="goBack('d_nodiscount','d_s1')"><i class="ti ti-arrow-left"></i> Back</button>
+        </div>
+      </div>
+
+    </div><!-- /sop_discount -->
+
+  </div>
+</div>
+
+<script>
+const LABELS = { racket:'Racket', kitbag:'Kitbag', shoes:'Shoes', apparels:'Apparels' };
+const state = { combo:{racket:0,kitbag:0,shoes:0,apparels:0}, coupon:{racket:0,kitbag:0,shoes:0,apparels:0} };
+const navHistory = [];
+const ITEMS = ['racket','kitbag','shoes','apparels'];
+const MIN = { combo:2, coupon:1 };
+const PREFIX = { combo:'c', coupon:'p' };
+
+function openSOP(sopId) {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById(sopId).classList.add('active');
+}
+
+function goHome() {
+  restartSOP();
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('sop_discount').classList.remove('active');
+}
+
+function show(id) {
+  document.querySelectorAll('#sop_discount .step-node, #sop_discount .discount-box, #sop_discount .nodiscount-box')
+    .forEach(el => { el.style.display='none'; el.classList.remove('active'); });
+  const el = document.getElementById(id);
+  if (el) { el.style.display='block'; el.classList.add('active'); }
+}
+
+function updateTrail() {
+  const trail = document.getElementById('discount_trail');
+  if (!navHistory.length) { trail.innerHTML = ''; return; }
+  trail.innerHTML = navHistory.map((h,i) =>
+    i < navHistory.length-1
+      ? '<span>' + h.label + '</span> → '
+      : '<b>' + h.label + '</b>'
+  ).join('');
+}
+
+function goStep(fromId, toId, label) {
+  document.querySelectorAll('#' + fromId + ' .bar-btn').forEach(b => b.classList.remove('selected'));
+  event && event.currentTarget && event.currentTarget.classList.add('selected');
+  navHistory.push({ label, back: fromId });
+  updateTrail();
+  show(toId);
+}
+
+function goBack(fromId, toId) {
+  navHistory.pop();
+  updateTrail();
+  document.querySelectorAll('#' + toId + ' .bar-btn').forEach(b => b.classList.remove('selected'));
+  show(toId);
+}
+
+function clearCounters(type) {
+  const p = PREFIX[type];
+  ITEMS.forEach(item => {
+    state[type][item] = 0;
+    document.getElementById('cv_' + p + '_' + item).textContent = '0';
+    const row = document.getElementById('cr_' + p + '_' + item);
+    row.classList.remove('active');
+    row.querySelector('.cnt-btn.minus').disabled = true;
+  });
+  const countEl = document.getElementById(type + '_sel_count');
+  countEl.textContent = '0 items · add items below';
+  countEl.className = 'sel-count';
+  document.getElementById(type + '_go_btn').disabled = true;
+  document.getElementById(type + '_clear_btn').disabled = true;
+}
+
+function changeQty(type, item, delta) {
+  const p = PREFIX[type];
+  const current = state[type][item];
+  const next = Math.max(0, current + delta);
+  state[type][item] = next;
+
+  // Update display
+  document.getElementById('cv_' + p + '_' + item).textContent = next;
+
+  // Row highlight
+  const row = document.getElementById('cr_' + p + '_' + item);
+  if (next > 0) row.classList.add('active'); else row.classList.remove('active');
+
+  // Minus button state
+  row.querySelector('.cnt-btn.minus').disabled = (next === 0);
+
+  // Total count
+  const total = Object.values(state[type]).reduce((a,b) => a+b, 0);
+  const typesUsed = ITEMS.filter(i => state[type][i] > 0);
+  const countEl = document.getElementById(type + '_sel_count');
+  const goBtn = document.getElementById(type + '_go_btn');
+  const min = MIN[type];
+
+  if (total === 0) {
+    countEl.textContent = '0 items · add items below';
+    countEl.className = 'sel-count';
+  } else if (total < min) {
+    countEl.textContent = total + ' item' + (total>1?'s':'') + ' · need at least ' + min;
+    countEl.className = 'sel-count warn';
+  } else {
+    countEl.textContent = total + ' item' + (total>1?'s':'') + ' selected';
+    countEl.className = 'sel-count ok';
+  }
+  goBtn.disabled = total < min;
+  document.getElementById(type + '_clear_btn').disabled = total === 0;
+}
+
+function checkDiscount(type) {
+  const p = PREFIX[type];
+  const selected = ITEMS.filter(item => state[type][item] > 0);
+  if (!selected.length) return;
+
+  // Build tags: "Racket ×2", "Kitbag ×1" etc.
+  const tags = selected.map(item => {
+    const qty = state[type][item];
+    return LABELS[item] + (qty > 1 ? ' ×' + qty : '');
+  });
+
+  const backId = type === 'combo' ? 'd_combo_items' : 'd_coupon_items';
+  navHistory.push({ label: tags.join(', '), back: backId });
+  updateTrail();
+
+  document.getElementById('discount_items_list').innerHTML =
+    tags.map(t => '<span class="discount-tag">' + t + '</span>').join('');
+
+  document.getElementById('result_back_btn').onclick = function() {
+    navHistory.pop();
+    updateTrail();
+    show(backId);
+  };
+
+  setTimeout(() => show('d_discount_result'), 200);
+}
+
+function restartSOP() {
+  navHistory.length = 0;
+  ['combo','coupon'].forEach(type => {
+    ITEMS.forEach(item => {
+      state[type][item] = 0;
+      const p = PREFIX[type];
+      const valEl = document.getElementById('cv_' + p + '_' + item);
+      if (valEl) valEl.textContent = '0';
+      const row = document.getElementById('cr_' + p + '_' + item);
+      if (row) {
+        row.classList.remove('active');
+        row.querySelector('.cnt-btn.minus').disabled = true;
+      }
+    });
+    const c = document.getElementById(type + '_sel_count');
+    if (c) { c.textContent = '0 items · add items below'; c.className = 'sel-count'; }
+    const b = document.getElementById(type + '_go_btn');
+    if (b) b.disabled = true;
+    const cl = document.getElementById(type + '_clear_btn');
+    if (cl) cl.disabled = true;
+  });
+  updateTrail();
+  document.querySelectorAll('.bar-btn').forEach(b => b.classList.remove('selected'));
+  show('d_s1');
+}
+
+// Init
+show('d_s1');
+</script>
+</body>
+</html>
