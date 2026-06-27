@@ -81,6 +81,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .price-note{background:#FFF8E1;border:0.5px solid #FFD54F;border-radius:10px;padding:10px 14px;font-size:12px;color:#5D4037;margin-bottom:1rem;display:flex;align-items:flex-start;gap:8px}
 .price-note i{font-size:15px;color:#F57F17;flex-shrink:0;margin-top:1px}
 
+/* Racket Selector styles */
+.racket-card{background:#EEF3FA;border:0.5px solid #b8cce8;border-radius:10px;padding:12px 14px;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.racket-brand{font-size:11px;font-weight:600;color:#1565C0;background:#fff;border:0.5px solid #b8cce8;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.racket-name{font-size:14px;font-weight:600;color:#1a1a1a}
+
 /* Stringing SOP styles */
 .checklist-step{display:none}
 .checklist-step.active{display:block}
@@ -131,6 +136,55 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         Stringing Service
         <i class="ti ti-chevron-right arr"></i>
       </button>
+      <button class="menu-btn" onclick="openSOP('sop_racket')">
+        <i class="ti ti-tournament"></i>
+        Racket Selector
+        <i class="ti ti-chevron-right arr"></i>
+      </button>
+    </div>
+
+    <!-- ── RACKET SELECTOR SOP ── -->
+    <div class="sop-screen" id="sop_racket">
+      <div class="sop-header">
+        <i class="ti ti-home" style="cursor:pointer" onclick="goHome()"></i>
+        <span style="color:#ccc">/</span>
+        <span>Racket Selector</span>
+      </div>
+      <!-- Step 1: Play Style -->
+      <div class="step-node active" id="rs_s1">
+        <div class="step-q">What is the customer's play style?</div>
+        <button class="bar-btn" onclick="rsGoStep('rs_s1','rs_accuracy','Accuracy (Even-balance)')"><i class="ti ti-target"></i> Accuracy <span style="font-size:12px;color:#888;margin-left:4px">(Even-balance)</span></button>
+        <button class="bar-btn" onclick="rsGoStep('rs_s1','rs_speed','Speed (Head-light)')"><i class="ti ti-bolt"></i> Speed <span style="font-size:12px;color:#888;margin-left:4px">(Head-light)</span></button>
+        <button class="bar-btn" onclick="rsGoStep('rs_s1','rs_power','Power (Head-heavy)')"><i class="ti ti-flame"></i> Power <span style="font-size:12px;color:#888;margin-left:4px">(Head-heavy)</span></button>
+      </div>
+      <!-- Accuracy Result -->
+      <div class="step-node" id="rs_accuracy">
+        <div class="trail"><span>Accuracy (Even-balance)</span></div>
+        <div class="step-q">Recommended rackets</div>
+        <div class="step-note">Even-balance rackets offer control and all-round play</div>
+        <div class="racket-card"><div class="racket-brand">Yonex</div><div class="racket-name">ArcSaber series</div></div>
+        <div class="back-wrap"><button class="back-btn" onclick="rsGoBack('rs_accuracy','rs_s1')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+      <!-- Speed Result -->
+      <div class="step-node" id="rs_speed">
+        <div class="trail"><span>Speed (Head-light)</span></div>
+        <div class="step-q">Recommended rackets</div>
+        <div class="step-note">Head-light rackets allow faster swing speed and quick reactions</div>
+        <div class="racket-card"><div class="racket-brand">Yonex</div><div class="racket-name">NanoFlare series</div></div>
+        <div class="back-wrap"><button class="back-btn" onclick="rsGoBack('rs_speed','rs_s1')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
+      <!-- Power Result -->
+      <div class="step-node" id="rs_power">
+        <div class="trail"><span>Power (Head-heavy)</span></div>
+        <div class="step-q">Recommended rackets</div>
+        <div class="step-note">Head-heavy rackets generate maximum power on smashes</div>
+        <div class="racket-card"><div class="racket-brand">Yonex</div><div class="racket-name">Astrox series</div></div>
+        <div class="racket-card"><div class="racket-brand">Li-Ning</div><div class="racket-name">Axforce Cannon</div></div>
+        <div class="racket-card"><div class="racket-brand">Li-Ning</div><div class="racket-name">Ignite 8</div></div>
+        <div class="racket-card"><div class="racket-brand">Apacs</div><div class="racket-name">Finapi 232</div></div>
+        <div class="racket-card"><div class="racket-brand">Apacs</div><div class="racket-name">Dark Knight</div></div>
+        <div class="back-wrap"><button class="back-btn" onclick="rsGoBack('rs_power','rs_s1')"><i class="ti ti-arrow-left"></i> Back</button></div>
+      </div>
     </div>
 
     <!-- ── DISCOUNT SOP ── -->
@@ -563,12 +617,15 @@ function openSOP(sopId) {
   document.getElementById('home').style.display = 'none';
   document.getElementById(sopId).classList.add('active');
   if (sopId === 'sop_stringing') stShowStep('st_s1');
+  if (sopId === 'sop_racket') restartRacket();
 }
 
 function goHome() {
   restartSOP();
   document.getElementById('home').style.display = 'block';
   document.getElementById('sop_discount').classList.remove('active');
+  document.getElementById('sop_stringing').classList.remove('active');
+  document.getElementById('sop_racket').classList.remove('active');
 }
 
 function show(id) {
@@ -766,6 +823,22 @@ function restartStringing() {
   });
   document.getElementById('st_condition_q').style.display = 'none';
   stShowStep('st_s1');
+}
+
+/* ── RACKET SELECTOR ── */
+function rsGoStep(fromId, toId, label) {
+  document.querySelectorAll('#sop_racket .step-node').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById(toId);
+  if (el) el.classList.add('active');
+}
+function rsGoBack(fromId, toId) {
+  document.querySelectorAll('#sop_racket .step-node').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById(toId);
+  if (el) el.classList.add('active');
+}
+function restartRacket() {
+  document.querySelectorAll('#sop_racket .step-node').forEach(el => el.classList.remove('active'));
+  document.getElementById('rs_s1').classList.add('active');
 }
 
 // Init
