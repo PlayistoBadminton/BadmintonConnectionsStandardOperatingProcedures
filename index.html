@@ -82,9 +82,37 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .price-note i{font-size:15px;color:#F57F17;flex-shrink:0;margin-top:1px}
 
 /* Racket Selector styles */
-.racket-card{background:#EEF3FA;border:0.5px solid #b8cce8;border-radius:10px;padding:12px 14px;margin-bottom:9px;display:flex;align-items:center;gap:10px}
-.racket-brand{font-size:11px;font-weight:600;color:#1565C0;background:#fff;border:0.5px solid #b8cce8;border-radius:6px;padding:2px 8px;white-space:nowrap}
-.racket-name{font-size:14px;font-weight:600;color:#1a1a1a}
+.rs-playstyle-btn{width:100%;padding:18px 16px;font-size:16px;font-weight:600;text-align:left;cursor:pointer;border-radius:14px;border:1.5px solid #d0d8e4;background:#fff;color:#1a1a1a;display:flex;align-items:center;gap:14px;margin-bottom:12px;transition:all 0.18s;-webkit-tap-highlight-color:transparent}
+.rs-playstyle-btn:active{transform:scale(0.98)}
+.rs-playstyle-btn .rs-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.rs-playstyle-btn .rs-text{flex:1}
+.rs-playstyle-btn .rs-title{font-size:17px;font-weight:700;color:#1a1a1a;line-height:1.2}
+.rs-playstyle-btn .rs-sub{font-size:13px;color:#888;font-weight:400;margin-top:2px}
+.rs-playstyle-btn .rs-arr{font-size:18px;color:#bbb;flex-shrink:0}
+.rs-playstyle-btn.accuracy{border-color:#1565C0}
+.rs-playstyle-btn.accuracy .rs-icon{background:#E3F0FF;color:#1565C0}
+.rs-playstyle-btn.accuracy:active,.rs-playstyle-btn.accuracy:hover{background:#EEF3FA;border-color:#1565C0}
+.rs-playstyle-btn.speed{border-color:#00897B}
+.rs-playstyle-btn.speed .rs-icon{background:#E0F5F2;color:#00897B}
+.rs-playstyle-btn.speed .rs-title{color:#1a1a1a}
+.rs-playstyle-btn.speed:active,.rs-playstyle-btn.speed:hover{background:#E8F6F4;border-color:#00897B}
+.rs-playstyle-btn.power{border-color:#C62828}
+.rs-playstyle-btn.power .rs-icon{background:#FDEAEA;color:#C62828}
+.rs-playstyle-btn.power .rs-title{color:#1a1a1a}
+.rs-playstyle-btn.power:active,.rs-playstyle-btn.power:hover{background:#FDF3F3;border-color:#C62828}
+.rs-result-header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.rs-result-badge{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;letter-spacing:0.02em}
+.rs-result-badge.accuracy{background:#E3F0FF;color:#1565C0}
+.rs-result-badge.speed{background:#E0F5F2;color:#007A6E}
+.rs-result-badge.power{background:#FDEAEA;color:#C62828}
+.rs-result-note{font-size:13px;color:#888;margin-bottom:1.25rem;line-height:1.5}
+.rs-racket-card{background:#fff;border:1.5px solid #e0e6f0;border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;transition:border-color 0.15s}
+.rs-racket-card:hover{border-color:#1565C0;background:#FAFBFF}
+.rs-brand-pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;letter-spacing:0.03em;flex-shrink:0}
+.rs-brand-pill.yonex{background:#1565C0;color:#fff}
+.rs-brand-pill.lining{background:#E53935;color:#fff}
+.rs-brand-pill.apacs{background:#2E7D32;color:#fff}
+.rs-racket-name{font-size:16px;font-weight:700;color:#1a1a1a;flex:1}
 
 /* Stringing SOP styles */
 .checklist-step{display:none}
@@ -150,39 +178,91 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         <span style="color:#ccc">/</span>
         <span>Racket Selector</span>
       </div>
+
       <!-- Step 1: Play Style -->
       <div class="step-node active" id="rs_s1">
-        <div class="step-q">What is the customer's play style?</div>
-        <button class="bar-btn" onclick="rsGoStep('rs_s1','rs_accuracy','Accuracy (Even-balance)')"><i class="ti ti-target"></i> Accuracy <span style="font-size:12px;color:#888;margin-left:4px">(Even-balance)</span></button>
-        <button class="bar-btn" onclick="rsGoStep('rs_s1','rs_speed','Speed (Head-light)')"><i class="ti ti-bolt"></i> Speed <span style="font-size:12px;color:#888;margin-left:4px">(Head-light)</span></button>
-        <button class="bar-btn" onclick="rsGoStep('rs_s1','rs_power','Power (Head-heavy)')"><i class="ti ti-flame"></i> Power <span style="font-size:12px;color:#888;margin-left:4px">(Head-heavy)</span></button>
+        <div class="step-q" style="font-size:18px;margin-bottom:1.5rem">What is the customer's play style?</div>
+        <button class="rs-playstyle-btn accuracy" onclick="rsGoStep('rs_s1','rs_accuracy')">
+          <div class="rs-icon"><i class="ti ti-target"></i></div>
+          <div class="rs-text">
+            <div class="rs-title">Accuracy</div>
+            <div class="rs-sub">Even-balance</div>
+          </div>
+          <i class="ti ti-chevron-right rs-arr"></i>
+        </button>
+        <button class="rs-playstyle-btn speed" onclick="rsGoStep('rs_s1','rs_speed')">
+          <div class="rs-icon"><i class="ti ti-bolt"></i></div>
+          <div class="rs-text">
+            <div class="rs-title">Speed</div>
+            <div class="rs-sub">Head-light</div>
+          </div>
+          <i class="ti ti-chevron-right rs-arr"></i>
+        </button>
+        <button class="rs-playstyle-btn power" onclick="rsGoStep('rs_s1','rs_power')">
+          <div class="rs-icon"><i class="ti ti-flame"></i></div>
+          <div class="rs-text">
+            <div class="rs-title">Power</div>
+            <div class="rs-sub">Head-heavy</div>
+          </div>
+          <i class="ti ti-chevron-right rs-arr"></i>
+        </button>
       </div>
+
       <!-- Accuracy Result -->
       <div class="step-node" id="rs_accuracy">
-        <div class="trail"><span>Accuracy (Even-balance)</span></div>
-        <div class="step-q">Recommended rackets</div>
-        <div class="step-note">Even-balance rackets offer control and all-round play</div>
-        <div class="racket-card"><div class="racket-brand">Yonex</div><div class="racket-name">ArcSaber series</div></div>
+        <div style="margin-bottom:1.25rem">
+          <span class="rs-result-badge accuracy">Accuracy · Even-balance</span>
+        </div>
+        <div class="step-q" style="font-size:18px;margin-bottom:6px">Recommended rackets</div>
+        <div class="rs-result-note">Even-balance rackets offer excellent control and all-round play.</div>
+        <div class="rs-racket-card">
+          <span class="rs-brand-pill yonex">Yonex</span>
+          <div class="rs-racket-name">ArcSaber series</div>
+        </div>
         <div class="back-wrap"><button class="back-btn" onclick="rsGoBack('rs_accuracy','rs_s1')"><i class="ti ti-arrow-left"></i> Back</button></div>
       </div>
+
       <!-- Speed Result -->
       <div class="step-node" id="rs_speed">
-        <div class="trail"><span>Speed (Head-light)</span></div>
-        <div class="step-q">Recommended rackets</div>
-        <div class="step-note">Head-light rackets allow faster swing speed and quick reactions</div>
-        <div class="racket-card"><div class="racket-brand">Yonex</div><div class="racket-name">NanoFlare series</div></div>
+        <div style="margin-bottom:1.25rem">
+          <span class="rs-result-badge speed">Speed · Head-light</span>
+        </div>
+        <div class="step-q" style="font-size:18px;margin-bottom:6px">Recommended rackets</div>
+        <div class="rs-result-note">Head-light rackets allow faster swing speed and quick reactions at the net.</div>
+        <div class="rs-racket-card">
+          <span class="rs-brand-pill yonex">Yonex</span>
+          <div class="rs-racket-name">NanoFlare series</div>
+        </div>
         <div class="back-wrap"><button class="back-btn" onclick="rsGoBack('rs_speed','rs_s1')"><i class="ti ti-arrow-left"></i> Back</button></div>
       </div>
+
       <!-- Power Result -->
       <div class="step-node" id="rs_power">
-        <div class="trail"><span>Power (Head-heavy)</span></div>
-        <div class="step-q">Recommended rackets</div>
-        <div class="step-note">Head-heavy rackets generate maximum power on smashes</div>
-        <div class="racket-card"><div class="racket-brand">Yonex</div><div class="racket-name">Astrox series</div></div>
-        <div class="racket-card"><div class="racket-brand">Li-Ning</div><div class="racket-name">Axforce Cannon</div></div>
-        <div class="racket-card"><div class="racket-brand">Li-Ning</div><div class="racket-name">Ignite 8</div></div>
-        <div class="racket-card"><div class="racket-brand">Apacs</div><div class="racket-name">Finapi 232</div></div>
-        <div class="racket-card"><div class="racket-brand">Apacs</div><div class="racket-name">Dark Knight</div></div>
+        <div style="margin-bottom:1.25rem">
+          <span class="rs-result-badge power">Power · Head-heavy</span>
+        </div>
+        <div class="step-q" style="font-size:18px;margin-bottom:6px">Recommended rackets</div>
+        <div class="rs-result-note">Head-heavy rackets generate maximum power on smashes and clears.</div>
+        <div class="rs-racket-card">
+          <span class="rs-brand-pill yonex">Yonex</span>
+          <div class="rs-racket-name">Astrox series</div>
+        </div>
+        <div class="rs-racket-card">
+          <span class="rs-brand-pill lining">Li-Ning</span>
+          <div class="rs-racket-name">Axforce Cannon</div>
+        </div>
+        <div class="rs-racket-card">
+          <span class="rs-brand-pill lining">Li-Ning</span>
+          <div class="rs-racket-name">Ignite 8</div>
+        </div>
+        <div class="rs-racket-card">
+          <span class="rs-brand-pill apacs">Apacs</span>
+          <div class="rs-racket-name">Finapi 232</div>
+        </div>
+        <div class="rs-racket-card">
+          <span class="rs-brand-pill apacs">Apacs</span>
+          <div class="rs-racket-name">Dark Knight</div>
+        </div>
         <div class="back-wrap"><button class="back-btn" onclick="rsGoBack('rs_power','rs_s1')"><i class="ti ti-arrow-left"></i> Back</button></div>
       </div>
     </div>
